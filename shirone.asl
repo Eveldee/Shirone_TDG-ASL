@@ -9,6 +9,89 @@ startup
     // Set the helper to load the scene manager, you probably want this
     // (the helper is set at vars.Helper automagically)
     // vars.Helper.LoadSceneManager = true;
+
+    // Add settings
+    settings.Add("Stage 1");
+    settings.Add("Stage 1_Savepoint 1-1", true, "Part 1", "Stage 1");
+    settings.Add("Stage 1_Savepoint 1-2", true, "Part 2", "Stage 1");
+
+    settings.Add("Stage 2");
+    settings.Add("Stage 2_Savepoint 2-1", true, "Part 1", "Stage 2");
+    settings.Add("Stage 2_Savepoint 2-2", true, "Part 2", "Stage 2");
+    settings.Add("Stage 2_Savepoint Hall-1", true, "Part 3", "Stage 2");
+
+    settings.Add("Stage 3");
+    settings.Add("Stage 3_Savepoint 1-1", true, "Part 1", "Stage 3");
+    settings.Add("Stage 3_Savepoint 1-2", true, "Part 2", "Stage 3");
+
+    settings.Add("Loop 2");
+    settings.Add("Stage Start_Savepoint Start-2", true, "Part 1", "Loop 2");
+    settings.Add("Stage 1_Savepoint 1-3", true, "Part 2", "Loop 2");
+
+    settings.Add("Stage 4");
+    settings.Add("Stage 4_Savepoint 4-1", true, "Part 1", "Stage 4");
+    settings.Add("Stage 4_Savepoint 4-2", true, "Part 2", "Stage 4");
+    settings.Add("Stage 4_Savepoint Hall-2", true, "Part 3", "Stage 4");
+
+    settings.Add("Stage 5");
+    settings.Add("Stage 5_Savepoint 5-1", true, "Part 1", "Stage 5");
+    settings.Add("Stage 5_Savepoint 5-2", true, "Part 2", "Stage 5");
+    settings.Add("Stage 5_Savepoint 5-3", true, "Part 3", "Stage 5");
+    settings.Add("Stage 5_Savepoint 5-4", true, "Part 4", "Stage 5");
+
+    settings.Add("Stage 6_Savepoint 6-1", true, "Stage 6");
+
+    settings.Add("Loop 3");
+    settings.Add("Stage Start_Savepoint Start-3", true, "Part 1", "Loop 3");
+    settings.Add("Stage 1_Savepoint 1-4", true, "Part 2", "Loop 3");
+
+    settings.Add("Stage Archives_Savepoint Archives-1", true, "Archives 1");
+
+    settings.Add("Stage 7");
+    settings.Add("Stage 7_Savepoint 7-1", true, "Part 1", "Stage 7");
+    settings.Add("Stage 7_Savepoint 7-2", true, "Part 2", "Stage 7");
+    settings.Add("Stage 7_Savepoint 7-3", true, "Part 3", "Stage 7");
+    settings.Add("Stage 7_Savepoint 7-4", true, "Part 4", "Stage 7");
+
+    settings.Add("Stage 8");
+    settings.Add("Stage 8_Savepoint 8-1", true, "Part 1", "Stage 8");
+    settings.Add("Stage 8_Savepoint 8-2", true, "Part 2", "Stage 8");
+    settings.Add("Stage 8_Savepoint 8-3", true, "Part 3", "Stage 8");
+    settings.Add("Stage 8_Savepoint 8-4", true, "Part 4", "Stage 8");
+    settings.Add("Stage 8_Savepoint 8-5", true, "Part 5", "Stage 8");
+
+    settings.Add("Stage 8_Savepoint Archives-3", true, "Archives 2");
+
+    settings.Add("Stage 9");
+    settings.Add("Stage 9_Savepoint 9-1", true, "Part 1", "Stage 9");
+    settings.Add("Stage 9_Savepoint 9-2", true, "Part 2", "Stage 9");
+    settings.Add("Stage 9_Savepoint 9-3", true, "Part 3", "Stage 9");
+    settings.Add("Stage 9_Savepoint 9-4", true, "Part 4", "Stage 9");
+
+    settings.Add("Stage 10");
+    settings.Add("Stage 10_Savepoint 10-1", true, "Part 1", "Stage 10");
+    settings.Add("Stage 10_Savepoint 10-2", true, "Part 2", "Stage 10");
+    settings.Add("Stage 10_Savepoint 10-3", true, "Part 3", "Stage 10");
+    settings.Add("Stage 10_Savepoint 10-4", true, "Part 4", "Stage 10");
+
+    settings.Add("Stage 11_Savepoint 11-1", true, "Stage 6");
+
+    settings.Add("Stage 12");
+    settings.Add("Stage 12_Savepoint 12-1", true, "Part 1", "Stage 12");
+    settings.Add("Stage 12_Savepoint 12-2", true, "Part 2", "Stage 12");
+    settings.Add("Stage 12_Savepoint 12-3", true, "Part 3", "Stage 12");
+    settings.Add("Stage 12_Savepoint 12-4", true, "Part 4", "Stage 12");
+
+    settings.Add("Stage 12_Savepoint Archives-2", true, "Archives 3");
+
+    settings.Add("Stage 13_Savepoint 13-1", true, "Stage 13");
+
+    settings.Add("Stage 14_Savepoint 14-1", true, "Stage 14");
+
+    settings.Add("Stage 15");
+    settings.Add("Stage 15_Savepoint 15-1", true, "Part 1", "Stage 15");
+    settings.Add("Stage 15_Savepoint 15-2", true, "Part 2", "Stage 15");
+    settings.Add("Stage 15_Savepoint 15-3", true, "Part 3", "Stage 15");
 }
 
 init
@@ -169,14 +252,6 @@ init
     vars.reachedEnd = false;
 }
 
-// update
-// {
-//     // if (current.stageName != old.stageName || current.checkpointName != old.checkpointName)
-//     // {
-//     //     vars.Log("[Shirone Autosplitter] '" + current.stageName + "' - '" + current.checkpointName + "'");
-//     // }
-// }
-
 split
 {
     if (current.stageName != old.stageName || current.checkpointName != old.checkpointName)
@@ -190,7 +265,12 @@ split
             {
                 vars.savepointIndex = targetIndex;
 
-                return true;
+                // Split if corresponding setting is enabled
+                if (settings[current.stageName + "_" + current.checkpointName])
+                {
+
+                    return true;
+                }
             }
         }
     }
